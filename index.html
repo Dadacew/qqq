@@ -257,7 +257,7 @@
             border-radius: 4px;
         }
         
-        /* Gallery Slider - обновленный */
+        /* Gallery Slider */
         .gallery-section {
             margin: 2rem 0;
         }
@@ -373,6 +373,107 @@
             margin-bottom: 0.5rem;
             line-height: 1.6;
             color: #555;
+        }
+        
+        /* Сравнительная таблица "Помогает vs Мешает" */
+        .comparison-section {
+            margin: 3rem 0;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .comparison-card {
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .comparison-card.good {
+            background-color: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+        }
+        
+        .comparison-card.bad {
+            background-color: #ffebee;
+            border-left: 5px solid #c62828;
+        }
+        
+        .comparison-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .comparison-title i {
+            font-size: 1.8rem;
+        }
+        
+        .comparison-card.good .comparison-title {
+            color: #2e7d32;
+        }
+        
+        .comparison-card.bad .comparison-title {
+            color: #c62828;
+        }
+        
+        .comparison-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+        
+        .color-sample {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .item-desc {
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .sanpin-note {
+            background-color: #e3f2fd;
+            border-left: 5px solid #1e3c72;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+        
+        .sanpin-note i {
+            color: #1e3c72;
+            margin-right: 0.5rem;
         }
         
         /* SanPin Table */
@@ -866,6 +967,7 @@
                 <li><a href="#age">Предпочтения по возрастам</a></li>
                 <li><a href="#strategy">Предпочтения по классам</a></li>
                 <li><a href="#gallery">Цвета стен</a></li>
+                <li><a href="#comparison">Помогает vs Мешает</a></li>
                 <li><a href="#sanpin">СанПиН</a></li>
                 <li><a href="#quiz">Тест</a></li>
             </ul>
@@ -1118,6 +1220,120 @@
                 </div>
             </div>
         </section>
+
+        <!-- Новый раздел: Помогает vs Мешает -->
+        <section id="comparison">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-scale-balanced"></i>
+                </div>
+                <h2 class="section-title">Что помогает учиться, а что мешает?</h2>
+            </div>
+            
+            <p>Цвет стен может либо поддерживать учебный процесс, либо создавать дополнительную нагрузку. Сравните сами:</p>
+            
+            <div class="comparison-grid">
+                <!-- Помогает -->
+                <div class="comparison-card good">
+                    <div class="comparison-title">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Помогает учиться</span>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #c7e9c0;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Светло-зеленый</div>
+                            <div class="item-desc">Снижает утомляемость глаз, успокаивает, помогает концентрироваться. Идеален для кабинетов, где много читают и пишут.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #bfdbf3;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Голубой</div>
+                            <div class="item-desc">Стимулирует мыслительные процессы, создает рабочую атмосферу. Лучший выбор для математики и физики.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #f9e076;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Светло-желтый</div>
+                            <div class="item-desc">Поднимает настроение, стимулирует активность, но в меру. Хорош для начальной школы и творческих занятий.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #f5e6d3;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Бежевый</div>
+                            <div class="item-desc">Нейтральный фон, не отвлекает, создает ощущение стабильности. Подходит для любых классов.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="sanpin-note">
+                        <i class="fas fa-clipboard-check"></i>
+                        <strong>Почему СанПиН рекомендует именно такие цвета?</strong> Потому что они имеют коэффициент отражения 0.5-0.7 — достаточно света, чтобы не напрягать зрение, но не настолько ярко, чтобы создавать блики.
+                    </div>
+                </div>
+                
+                <!-- Мешает -->
+                <div class="comparison-card bad">
+                    <div class="comparison-title">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Мешает учиться</span>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #ff0000;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Ярко-красный</div>
+                            <div class="item-desc">Возбуждает нервную систему, повышает давление, вызывает тревожность и быстро утомляет. Не подходит для длительного пребывания.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #ffa500;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Ярко-оранжевый</div>
+                            <div class="item-desc">Слишком активный, отвлекает, снижает способность к концентрации. Может использоваться только в малых дозах (акценты).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #800080;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Фиолетовый</div>
+                            <div class="item-desc">Угнетает, вызывает апатию и сонливость при длительном воздействии. Не рекомендуется для учебных классов.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-item">
+                        <div class="color-sample" style="background-color: #000000;"></div>
+                        <div class="item-content">
+                            <div class="item-title">Черный (глянцевый)</div>
+                            <div class="item-desc">Создает блики, сильно утомляет глаза. Именно поэтому СанПиН рекомендует для досок темно-зеленый или темно-коричневый, а не черный.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="sanpin-note">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Почему эти цвета не соответствуют СанПиН?</strong> Их коэффициент отражения либо слишком низкий (черный — 0.1), либо цвет слишком насыщенный, что создает излишнюю нагрузку на зрение и психику.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-card" style="margin-top: 1.5rem;">
+                <p>СанПиН рекомендует светлые, приглушенные тона не просто так. Именно такие цвета:</p>
+                <ul>
+                    <li><strong>Не перегружают зрение</strong> — матовая поверхность не создает бликов, а светлые тона отражают достаточно света.</li>
+                    <li><strong>Не перевозбуждают психику</strong> — спокойные оттенки позволяют сосредоточиться на учебе, а не на стенах.</li>
+                    <li><strong>Снижают утомляемость</strong> — правильный цвет помогает дольше сохранять работоспособность.</li>
+                </ul>
+                <p style="margin-top: 1rem;">Так что, когда вы в следующий раз задумаетесь, почему в школе такие стены — знайте, за этим стоит наука и забота о вашем здоровье.</p>
+            </div>
+        </section>
         
         <!-- СанПиН -->
         <section id="sanpin">
@@ -1188,6 +1404,7 @@
                         <li><a href="#age">Предпочтения по возрастам</a></li>
                         <li><a href="#strategy">Предпочтения по классам</a></li>
                         <li><a href="#gallery">Цвета стен</a></li>
+                        <li><a href="#comparison">Помогает vs Мешает</a></li>
                         <li><a href="#sanpin">СанПиН</a></li>
                         <li><a href="#quiz">Тест</a></li>
                         <li><a onclick="showStatistics()" style="cursor: pointer;">Статистика</a></li>
